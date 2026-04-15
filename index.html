@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in Education | Key.study Вебінар 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ========== BASE V1 TOKENS ========== */
+    :root {
+      --red: #D40000;
+      --red-bg: rgba(212,0,0,0.11);
+      --red-border: rgba(212,0,0,0.32);
+      --dark: #1A1A2E;
+      --white: #FFFFFF;
+      --off: #F5F6F8;
+      --gray: #6B7280;
+      --nav-h: 58px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; overflow-y: scroll; }
+    body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; background: var(--dark); }
+
+    /* ========== FIXED NAV ========== */
+    .topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      height: var(--nav-h);
+      background: rgba(26,26,46,0.97); backdrop-filter: blur(16px);
+      padding: 0 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo img { display: block; height: 22px; }
+    .nav-label { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.32); }
+
+    /* ========== SIDE DOTS ========== */
+    .side-dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 9998; display: flex; flex-direction: column; gap: 8px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
+    .dot.active { background: var(--red); transform: scale(1.7); }
+    .dot:hover:not(.active) { background: rgba(255,255,255,0.55); }
+
+    /* ========== SECTIONS BASE ========== */
+    section { scroll-snap-align: start; height: 100vh; width: 100%; overflow: hidden; position: relative; }
+    .img-fill { position: relative; overflow: hidden; }
+    .img-fill img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dim { position: absolute; inset: 0; }
+
+    /* Text panel helpers */
+    .tp { padding: 80px 60px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .tp-white { background: var(--white); }
+    .tp-dark  { background: var(--dark); }
+    .tp-off   { background: var(--off); }
+
+    /* Typography helpers */
+    .lbl  { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .h2d  { font-size: clamp(26px,2.8vw,42px); font-weight: 900; line-height: 1.12; color: var(--dark); margin-bottom: 16px; }
+    .h2w  { font-size: clamp(26px,2.8vw,42px); font-weight: 900; line-height: 1.12; color: #fff; margin-bottom: 16px; }
+    .bdark { font-size: 15px; line-height: 1.74; color: var(--gray); margin-bottom: 22px; }
+    .bwhite{ font-size: 15px; line-height: 1.74; color: rgba(255,255,255,0.62); margin-bottom: 22px; }
+
+    /* ================================================================
+       SCREEN 1 – HERO (V1 style + V3 background image)
+    ================================================================ */
+    #s1 { background: var(--dark); display: flex; align-items: center; justify-content: center; }
+    #s1 .bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1400&q=75&auto=format&fit=crop') center/cover; opacity: 0.17; }
+    #s1 .gd { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(212,0,0,0.13) 0%, transparent 65%); }
+    .hero-cnt { position: relative; z-index: 1; text-align: center; max-width: 900px; padding: 0 32px; }
+    .hero-logo-wrap { display: flex; align-items: center; justify-content: center; margin-bottom: 38px; }
+    .hero-logo-wrap img { height: 34px; filter: brightness(0) invert(1); }
+    .webinar-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(212,0,0,0.5); background: rgba(212,0,0,0.08); color: var(--red); padding: 8px 22px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+    .webinar-pill::before { content: '●'; font-size: 7px; animation: blink 1.5s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+    .hero-title { font-size: clamp(56px,9vw,116px); font-weight: 900; color: #fff; line-height: 0.92; letter-spacing: -3px; margin-bottom: 18px; }
+    .hero-title em { font-style: normal; color: var(--red); }
+    .hero-rule { width: 72px; height: 4px; background: var(--red); margin: 26px auto; }
+    .hero-sub { font-size: clamp(13px,1.6vw,18px); font-weight: 300; color: rgba(255,255,255,0.52); letter-spacing: 6px; text-transform: uppercase; }
+    .scroll-cue { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .sc-lbl { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); }
+    .sc-bar { width: 1px; height: 42px; background: linear-gradient(to bottom, var(--red), transparent); animation: sb 2s ease-in-out infinite; }
+    @keyframes sb { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+    /* ================================================================
+       SCREEN 2 – NEW AI WORLD (V1 style + V3 image on right)
+    ================================================================ */
+    #s2 { display: grid; grid-template-columns: 54% 46%; }
+    .q-list { display: flex; flex-direction: column; gap: 12px; }
+    .q-item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 18px; background: var(--off); border-left: 4px solid var(--red); border-radius: 0 10px 10px 0; }
+    .q-num { flex-shrink: 0; width: 22px; height: 22px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; }
+    .q-txt { font-size: 14px; font-weight: 600; color: var(--dark); line-height: 1.45; }
+
+    /* ================================================================
+       SCREEN 3 – WHAT IS AI (complete V2 style – Inter + Blue)
+    ================================================================ */
+    #s3 { display: grid; grid-template-columns: 44% 56%; font-family: 'Inter', sans-serif; }
+    #s3 .tp { background: #F8FAFD; }
+    #s3 .lbl { color: #1E6FFF; }
+    #s3 .h2 { font-size: clamp(26px,2.8vw,42px); font-weight: 800; line-height: 1.12; color: #0F172A; margin-bottom: 16px; }
+    #s3 .bd { font-size: 15px; line-height: 1.74; color: #475569; margin-bottom: 20px; }
+    .tech-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .tpill { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 100px; background: #fff; border: 1.5px solid rgba(0,0,0,0.08); font-size: 13px; font-weight: 600; color: #475569; font-family: 'Inter', sans-serif; }
+    .tpill.hi { background: #EBF3FF; border-color: rgba(30,111,255,0.3); color: #1E6FFF; font-weight: 800; }
+    .tarr { color: rgba(30,111,255,0.35); font-size: 16px; }
+    .info-v2 { background: linear-gradient(135deg,#EBF3FF 0%,rgba(30,111,255,0.06) 100%); border: 1.5px solid rgba(30,111,255,0.18); border-radius: 16px; padding: 20px 22px; font-family: 'Inter', sans-serif; font-size: 15px; color: #0F172A; line-height: 1.7; }
+    .info-v2 strong { color: #1E6FFF; }
+
+    /* ================================================================
+       SCREEN 4 – EMPLOYMENT (V3-S3 layout + V1 colors)
+    ================================================================ */
+    #s4 { background: var(--dark); display: flex; align-items: center; justify-content: center; }
+    #s4 .bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1400&q=75&auto=format&fit=crop') center/cover; opacity: 0.09; }
+    .s4-inner { position: relative; z-index: 1; max-width: 1060px; padding: 0 40px; width: 100%; }
+    .views-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .vc { padding: 26px 22px; border-radius: 16px; }
+    .vc-red { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .vc-dim { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+    .vc-ico { font-size: 30px; margin-bottom: 12px; }
+    .vc-h { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 9px; }
+    .vc-p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+    .warn-bar { display: flex; align-items: center; gap: 16px; background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 14px; padding: 17px 22px; }
+    .warn-ico { font-size: 24px; flex-shrink: 0; }
+    .warn-txt { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.55; }
+    .warn-txt strong { color: #fff; }
+
+    /* ================================================================
+       SCREEN 5 – PROFESSIONS CHART (V1 + Anthropic radar chart)
+    ================================================================ */
+    #s5 { display: grid; grid-template-columns: 50% 50%; }
+    .chart-panel { background: var(--white); padding: 80px 40px; padding-top: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .chart-wrap { width: 100%; max-width: 460px; }
+    .chart-wrap img { width: 100%; border-radius: 12px; box-shadow: 0 12px 48px rgba(0,0,0,0.12); }
+    .chart-src { margin-top: 9px; font-size: 11px; color: var(--gray); text-align: center; }
+    .answer-big { font-size: 50px; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 8px; }
+    .answer-box { background: var(--red-bg); border-left: 4px solid var(--red); padding: 16px 20px; border-radius: 0 12px 12px 0; margin-top: 22px; }
+    .answer-box p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.65; }
+    .answer-box p strong { color: var(--red); font-weight: 800; }
+    .italic-q { font-size: 15px; font-style: italic; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.65; }
+    .italic-q strong { font-style: normal; color: #fff; font-weight: 700; }
+
+    /* ================================================================
+       SCREEN 6 – PREPARATION (V1 unchanged)
+    ================================================================ */
+    #s6 { display: grid; grid-template-columns: 44% 56%; }
+    .steps-list { display: flex; flex-direction: column; gap: 15px; }
+    .step-row { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; background: var(--off); border: 1px solid rgba(0,0,0,0.05); border-radius: 13px; }
+    .step-n { flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: #fff; }
+    .step-h { font-size: 14px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .step-p { font-size: 13px; color: var(--gray); line-height: 1.58; }
+
+    /* ================================================================
+       SCREEN 7 – KEY.STUDY ADVICE (V1 style + V3 photo)
+    ================================================================ */
+    #s7 { display: grid; grid-template-columns: 55% 45%; }
+    .adv-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 0; }
+    .adv-row { display: flex; align-items: center; gap: 13px; padding: 14px 17px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; }
+    .adv-ico { font-size: 22px; flex-shrink: 0; }
+    .adv-txt { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+    .adv-txt strong { color: #fff; }
+
+    /* ================================================================
+       SCREEN 8 – ED BUSINESS (V2 layout + V1 colors)
+    ================================================================ */
+    #s8 { display: grid; grid-template-columns: 44% 56%; }
+    .change-card { background: var(--white); border-radius: 16px; padding: 22px 26px; border-left: 5px solid var(--red); box-shadow: 0 4px 22px rgba(0,0,0,0.06); margin-bottom: 22px; }
+    .change-card p { font-size: 15px; color: var(--dark); line-height: 1.7; }
+    .change-card p strong { color: var(--red); }
+    .chips-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .prod-chip { display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--white); border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--dark); box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    .chip-dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
+
+    /* ================================================================
+       SCREEN 9 – TALENTED + AI (V2 layout + V1 colors + logo)
+    ================================================================ */
+    #s9 { display: grid; grid-template-columns: 46% 54%; }
+    .prod-brand { display: flex; align-items: center; margin-bottom: 16px; }
+    .prod-brand img { height: 32px; }
+    .stats-row { display: flex; gap: 16px; margin-bottom: 22px; }
+    .stat-box { background: var(--dark); border-radius: 15px; padding: 20px 20px; flex: 1; }
+    .stat-num { font-size: 38px; font-weight: 900; color: var(--red); line-height: 1; }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); margin-top: 6px; line-height: 1.35; }
+
+    /* ================================================================
+       SCREEN 10 – TORONTO IMPERIAL (V2 layout + V1 colors + logo)
+    ================================================================ */
+    #s10 { display: grid; grid-template-columns: 54% 46%; }
+    .savings-box { display: flex; align-items: center; gap: 20px; background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 17px; padding: 22px 26px; margin: 20px 0; }
+    .save-pct { font-size: 60px; font-weight: 900; color: var(--red); line-height: 1; flex-shrink: 0; }
+    .save-desc { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.6; }
+    .save-desc strong { color: #fff; }
+
+    /* ================================================================
+       SCREEN 11 – PLANS (V1 style + mini images)
+    ================================================================ */
+    #s11 { background: var(--dark); display: flex; align-items: center; justify-content: center; }
+    #s11 .bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=1400&q=75&auto=format&fit=crop') center/cover; opacity: 0.1; }
+    .s11-inner { position: relative; z-index: 1; max-width: 1040px; padding: 0 40px; width: 100%; }
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 34px; }
+    .plan-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 26px 22px; text-align: center; overflow: hidden; }
+    .plan-img { width: 100%; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; display: block; }
+    .plan-h { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .plan-p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.55; }
+    .plans-cta { font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.75; text-align: center; max-width: 720px; margin: 0 auto; }
+    .plans-cta strong { color: #fff; }
+
+    /* ================================================================
+       SCREEN 12 – SURVEY CTA (V1 + real Key.study logo)
+    ================================================================ */
+    #s12 { background: var(--red); display: flex; align-items: center; justify-content: center; }
+    #s12::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1400&q=75&auto=format&fit=crop') center/cover; opacity: 0.05; }
+    .s12-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; padding: 0 40px; }
+    .s12-logo { display: flex; align-items: center; justify-content: center; margin-bottom: 28px; }
+    .s12-logo img { height: 36px; filter: brightness(0) invert(1); }
+    .s12-title { font-size: clamp(32px,4vw,56px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 18px; }
+    .s12-inner .lbl { color: rgba(255,255,255,0.62); margin-bottom: 14px; }
+    .s12-inner p { font-size: 16px; color: rgba(255,255,255,0.82); line-height: 1.72; margin-bottom: 38px; }
+    .btn-survey { display: inline-block; background: #fff; color: var(--red); padding: 17px 52px; border-radius: 100px; font-size: 15px; font-weight: 900; text-decoration: none; letter-spacing: 0.5px; box-shadow: 0 10px 36px rgba(0,0,0,0.22); transition: transform .2s, box-shadow .2s; }
+    .btn-survey:hover { transform: translateY(-3px); box-shadow: 0 16px 44px rgba(0,0,0,0.28); }
+    .summer-note { margin-top: 28px; font-size: 14px; color: rgba(255,255,255,0.55); font-style: italic; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer { background: #0F0F1E; padding: 34px 56px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); }
+    .f-logo img { height: 20px; filter: brightness(0) invert(1); }
+    .f-links { display: flex; gap: 28px; }
+    .f-links a { color: rgba(255,255,255,0.35); font-size: 13px; font-weight: 500; text-decoration: none; transition: color .2s; }
+    .f-links a:hover { color: var(--red); }
+    .f-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+<!-- ======= FIXED NAV ======= -->
+<nav class="topnav">
+  <div class="nav-logo">
+    <img src="https://key.study/img/logo.svg" alt="key.study">
+  </div>
+  <div class="nav-label">AI in Education &mdash; Вебінар 2026</div>
+</nav>
+
+<!-- ======= SIDE DOTS ======= -->
+<div class="side-dots" id="dots">
+  <div class="dot active" onclick="gotoSec(0)"></div>
+  <div class="dot" onclick="gotoSec(1)"></div>
+  <div class="dot" onclick="gotoSec(2)"></div>
+  <div class="dot" onclick="gotoSec(3)"></div>
+  <div class="dot" onclick="gotoSec(4)"></div>
+  <div class="dot" onclick="gotoSec(5)"></div>
+  <div class="dot" onclick="gotoSec(6)"></div>
+  <div class="dot" onclick="gotoSec(7)"></div>
+  <div class="dot" onclick="gotoSec(8)"></div>
+  <div class="dot" onclick="gotoSec(9)"></div>
+  <div class="dot" onclick="gotoSec(10)"></div>
+  <div class="dot" onclick="gotoSec(11)"></div>
+</div>
+
+<!-- ================================================================
+     S1: HERO — V1 style + V3 background + real Key.study logo
+================================================================ -->
+<section id="s1">
+  <div class="bg"></div>
+  <div class="gd"></div>
+  <div class="hero-cnt">
+    <div class="hero-logo-wrap">
+      <img src="https://key.study/img/logo.svg" alt="key.study" style="height:36px;filter:brightness(0) invert(1);">
+    </div>
+    <div class="webinar-pill">Вебінар Key.study 2026</div>
+    <h1 class="hero-title">AI in<br><em>Education</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Виклики та можливості</p>
+  </div>
+  <div class="scroll-cue">
+    <div class="sc-lbl">Далі</div>
+    <div class="sc-bar"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S2: NEW AI WORLD — V1 style + V3 right image
+================================================================ -->
+<section id="s2">
+  <div class="tp tp-white">
+    <div class="lbl">02 / Контекст</div>
+    <h2 class="h2d">Новий світ<br>штучного інтелекту</h2>
+    <p class="bdark">Всі говорять про AI, але ніхто не знає, що з ним робити. Чи варто нам хвилюватись або, навпаки, радіти новим AI інструментам, які з'являються майже кожного дня?</p>
+    <div class="q-list">
+      <div class="q-item"><div class="q-num">1</div><div class="q-txt">Чи забере AI мою роботу?</div></div>
+      <div class="q-item"><div class="q-num">2</div><div class="q-txt">Як підготувати дітей до життя в AI світі?</div></div>
+      <div class="q-item"><div class="q-num">3</div><div class="q-txt">Чому навчатись зараз, щоб залишитись конкурентноспроможним в майбутньому?</div></div>
+    </div>
+  </div>
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=900&q=80&auto=format&fit=crop" alt="AI tech">
+    <div class="dim" style="background:linear-gradient(to left,rgba(26,26,46,0.5) 0%,rgba(255,255,255,0.05) 100%);"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S3: WHAT IS AI — complete V2 style (Inter + blue)
+================================================================ -->
+<section id="s3">
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&auto=format&fit=crop" alt="Technology">
+    <div class="dim" style="background:linear-gradient(to right,rgba(15,23,42,0.35) 0%,transparent 65%);"></div>
+  </div>
+  <div class="tp" style="background:#F8FAFD;padding-top:88px;">
+    <div class="lbl" style="color:#1E6FFF;font-family:'Inter',sans-serif;">03 / Що таке AI</div>
+    <h2 class="h2" style="font-family:'Inter',sans-serif;font-size:clamp(26px,2.8vw,42px);font-weight:800;line-height:1.12;color:#0F172A;margin-bottom:16px;">AI - нова технологія,<br>яка змінює все</h2>
+    <p class="bd" style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.74;color:#475569;margin-bottom:20px;">Кожна велика технологічна хвиля докорінно змінювала ринок праці та щоденне життя людей.</p>
+    <div class="tech-pills">
+      <div class="tpill">🌐 Інтернет</div>
+      <div class="tarr">→</div>
+      <div class="tpill">💻 Комп'ютер</div>
+      <div class="tarr">→</div>
+      <div class="tpill">📱 Смартфон</div>
+      <div class="tarr">→</div>
+      <div class="tpill hi">🤖 AI</div>
+    </div>
+    <div class="info-v2">Через <strong>3-5 років</strong> ми будемо сприймати AI як невід'ємну частину нашого життя, без якого буде неможливо навчатись, подорожувати, працювати або навіть лікуватись.</div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S4: EMPLOYMENT — V3-S3 full-width layout + V1 colors
+================================================================ -->
+<section id="s4">
+  <div class="bg"></div>
+  <div class="s4-inner">
+    <div class="lbl" style="text-align:center;">04 / Ринок праці</div>
+    <h2 class="h2w" style="text-align:center;margin-bottom:32px;">Вплив AI<br>на працевлаштування</h2>
+    <div class="views-grid">
+      <div class="vc vc-red">
+        <div class="vc-ico">⚠️</div>
+        <div class="vc-h">Песимістичний погляд</div>
+        <p class="vc-p">AI поступово замінить майже всі професії і буде велике безробіття. Мільйони людей опиняться без роботи.</p>
+      </div>
+      <div class="vc vc-dim">
+        <div class="vc-ico">💡</div>
+        <div class="vc-h">Оптимістичний погляд</div>
+        <p class="vc-p">Люди пристосуються та замість старих професій виникнуть нові, як це завжди відбувалось з попередніми технологіями.</p>
+      </div>
+    </div>
+    <div class="warn-bar">
+      <div class="warn-ico">🎯</div>
+      <div class="warn-txt">В будь-якому випадку нас всіх очікує <strong>значний стрес на ринку праці</strong>, до якого потрібно готуватись вже сьогодні - навчатись новим скілам.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S5: PROFESSIONS — V1 + uploaded Anthropic radar chart
+================================================================ -->
+<section id="s5">
+  <div class="chart-panel">
+    <div class="chart-wrap">
+      <img src="https://www-cdn.anthropic.com/images/4zrzovbb/website/c1952c81bca02a7c8cc05ef7801e67ca60831c55-4096x4096.png" alt="Anthropic: Theoretical capability and observed usage by occupational category">
+      <div class="chart-src">Джерело: Anthropic Economic Index - Theoretical capability and observed usage by occupational category</div>
+    </div>
+  </div>
+  <div class="tp tp-dark" style="padding-top:88px;">
+    <div class="lbl">05 / Аналіз ринку</div>
+    <h2 class="h2w">Чи забере AI<br>вашу роботу?</h2>
+    <p class="italic-q">"Ви бачили цей чарт - в ньому <strong>професії, які найбільше під впливом</strong> від впровадження AI."</p>
+    <div class="answer-box">
+      <div class="answer-big">НІ!</div>
+      <p>AI не забере вашу роботу. Але вашу роботу може забрати <strong>хтось інший, хто використає для цього AI</strong>. Саме тому варто бути першим.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S6: PREPARATION — V1 unchanged
+================================================================ -->
+<section id="s6">
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&auto=format&fit=crop" alt="Team learning">
+    <div class="dim" style="background:linear-gradient(to right,rgba(26,26,46,0.4) 0%,transparent 60%);"></div>
+  </div>
+  <div class="tp tp-white">
+    <div class="lbl">06 / Підготовка</div>
+    <h2 class="h2d">Як підготуватись<br>до AI світу?</h2>
+    <p class="bdark">Насправді, доволі легко - вам треба бути на крок попереду інших.</p>
+    <div class="steps-list">
+      <div class="step-row">
+        <div class="step-n">1</div>
+        <div>
+          <div class="step-h">Навчитись використовувати AI для себе</div>
+          <div class="step-p">Опануйте AI інструменти для власних потреб, навчіться писати якісні промти та отримувати максимум.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">2</div>
+        <div>
+          <div class="step-h">Застосувати AI для підвищення ефективності</div>
+          <div class="step-p">Поступово автоматизуйте рутинні завдання та зосередьтесь на більш складних задачах.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">3</div>
+        <div>
+          <div class="step-h">Постійно стежити за новинами та технологіями</div>
+          <div class="step-p">AI розвивається надзвичайно швидко. Слідкуйте за новими інструментами та трендами.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S7: KEY.STUDY ADVICE — V1 style + V3 photo
+================================================================ -->
+<section id="s7">
+  <div class="tp tp-dark" style="padding-top:88px;">
+    <div class="lbl">07 / Від команди</div>
+    <h2 class="h2w">Поради<br>від Key.study</h2>
+    <p class="bwhite">Компанія Key.study підтримує та сприяє підвищенню AI грамотності наших співробітників! Чим більше AI скілів ви опануєте, тим якісніше буде ваша робота.</p>
+    <div class="adv-list">
+      <div class="adv-row"><div class="adv-ico">🚀</div><div class="adv-txt">Рекомендуємо розпочати з моделі <strong>Claude від Anthropic</strong> - одного з найпотужніших AI помічників</div></div>
+      <div class="adv-row"><div class="adv-ico">📚</div><div class="adv-txt">Незабаром <strong>Learning Department</strong> проведе серію вебінарів для знайомства з AI інструментами</div></div>
+      <div class="adv-row"><div class="adv-ico">⚡</div><div class="adv-txt">Більше AI скілів - вища ефективність вашої роботи. <strong>Починайте вже сьогодні!</strong></div></div>
+    </div>
+  </div>
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&auto=format&fit=crop" alt="Team tech">
+    <div class="dim" style="background:linear-gradient(to right,rgba(26,26,46,0.4) 0%,transparent 70%);"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S8: ED BUSINESS — V2 layout + V1 colors
+================================================================ -->
+<section id="s8">
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=80&auto=format&fit=crop" alt="Office">
+    <div class="dim" style="background:linear-gradient(to right,rgba(245,246,248,0.1) 0%,transparent 80%);"></div>
+  </div>
+  <div class="tp tp-off">
+    <div class="lbl">08 / Бізнес</div>
+    <h2 class="h2d">Вплив AI<br>на Освітній бізнес</h2>
+    <p class="bdark">AI впливає не лише на кожного з нас, а й на весь сегмент освітнього бізнесу, в якому ми працюємо.</p>
+    <div class="change-card">
+      <p>Так само, як має змінюватись кожен з нас, <strong>має змінюватись і компанія Key.study</strong>. Ми вже це робимо - AI інтегровано в декілька нових продуктів. Ознайомтесь з нашим власним досвідом.</p>
+    </div>
+    <div class="chips-row">
+      <div class="prod-chip"><div class="chip-dot"></div>Talented + AI</div>
+      <div class="prod-chip"><div class="chip-dot"></div>Toronto Imperial School + AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S9: TALENTED + AI — V2 layout + V1 colors + Talented logo
+================================================================ -->
+<section id="s9">
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80&auto=format&fit=crop" alt="Students">
+    <div class="dim" style="background:linear-gradient(to right,rgba(26,26,46,0.35) 0%,transparent 60%);"></div>
+  </div>
+  <div class="tp tp-white">
+    <!-- Talented logo SVG recreation: dark blue bird + "talented" text -->
+    <div class="prod-brand">
+      <svg viewBox="0 0 160 44" height="36" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bird body -->
+        <ellipse cx="22" cy="28" rx="13" ry="9" fill="#2A2FA8"/>
+        <!-- Bird head -->
+        <circle cx="33" cy="16" r="9" fill="#2A2FA8"/>
+        <!-- Eye white -->
+        <circle cx="36" cy="13.5" r="3" fill="white"/>
+        <!-- Eye pupil -->
+        <circle cx="36.5" cy="13.5" r="1.8" fill="#2A2FA8"/>
+        <!-- Beak -->
+        <path d="M40 16 L48 13.5 L40 18.5Z" fill="#2A2FA8"/>
+        <!-- Tail -->
+        <path d="M10 24 L3 19 L3 29Z" fill="#2A2FA8"/>
+        <!-- Wing arc -->
+        <path d="M14 26 Q22 20 30 24" fill="none" stroke="#1A1E88" stroke-width="1.8"/>
+        <!-- Legs -->
+        <rect x="18" y="37" width="2" height="7" rx="1" fill="#2A2FA8"/>
+        <rect x="24" y="37" width="2" height="7" rx="1" fill="#2A2FA8"/>
+        <rect x="15" y="43" width="7" height="2" rx="1" fill="#2A2FA8"/>
+        <rect x="22" y="43" width="6" height="2" rx="1" fill="#2A2FA8"/>
+        <!-- "talented" text -->
+        <text x="60" y="30" font-family="'Montserrat', sans-serif" font-weight="700" font-size="22" fill="#2A2FA8">talented</text>
+      </svg>
+    </div>
+    <div class="lbl">09 / Продукт</div>
+    <h2 class="h2d">Talented + AI</h2>
+    <p class="bdark">Новий проект Talented спрямований на профорієнтацію школярів та планується дуже масовим.</p>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">50</div>
+        <div class="stat-lbl">Українських шкіл вже підписали угоди</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5,000+</div>
+        <div class="stat-lbl">Учнів очікується на платформі вже у вересні</div>
+      </div>
+    </div>
+    <p class="bdark" style="margin-bottom:0;">Завдяки AI-оцінюванню - профорієнтація для тисяч учнів практично без додаткових витрат і без штату профорієнтологів.</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     S10: TORONTO IMPERIAL + AI — V2 layout + V1 colors + TIS logo
+================================================================ -->
+<section id="s10">
+  <div class="tp tp-dark" style="padding-top:88px;">
+    <!-- Toronto Imperial School logo SVG recreation -->
+    <div class="prod-brand" style="margin-bottom:16px;">
+      <svg viewBox="0 0 260 60" height="46" xmlns="http://www.w3.org/2000/svg">
+        <!-- Maple leaf outline -->
+        <path d="M30 6L32 13L39 10L35 18L43 17L38 23L45 25L39 29L43 38L34 34L33 48L30 44L27 48L26 34L17 38L21 29L15 25L22 23L17 17L25 18L21 10L28 13Z" fill="none" stroke="#CC0000" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Stem -->
+        <line x1="30" y1="48" x2="30" y2="56" stroke="#CC0000" stroke-width="2"/>
+        <!-- TIS text in leaf -->
+        <text x="30" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="bold" fill="#CC0000">TIS</text>
+        <!-- School name text -->
+        <text x="60" y="22" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#1A1A2E">Toronto</text>
+        <text x="60" y="38" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#1A1A2E">Imperial</text>
+        <text x="60" y="54" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#1A1A2E">School</text>
+      </svg>
+    </div>
+    <div class="lbl">10 / Продукт</div>
+    <h2 class="h2w">Toronto Imperial<br>School + AI</h2>
+    <p class="bwhite">Ми вже частково впровадили AI Grading в нашу канадську школу. Кожен учень програми OSSD складає сотні письмових робіт - кожну потрібно оцінити.</p>
+    <div class="savings-box">
+      <div class="save-pct">90%</div>
+      <div class="save-desc">Економія часу викладача завдяки <strong>автоматизованому AI-оцінюванню</strong>. Викладач лише переглядає та затверджує готовий результат.</div>
+    </div>
+    <p class="bwhite" style="margin-bottom:0;">Кожен викладач тепер може вести більше учнів і витрачати менше часу на перевірку завдань.</p>
+  </div>
+  <div class="img-fill">
+    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80&auto=format&fit=crop" alt="University">
+    <div class="dim" style="background:linear-gradient(to left,rgba(26,26,46,0.45) 0%,transparent 70%);"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     S11: PLANS — V1 style + mini photo thumbnails instead of emojis
+================================================================ -->
+<section id="s11">
+  <div class="bg"></div>
+  <div class="s11-inner">
+    <div class="lbl" style="text-align:center;">11 / Майбутнє</div>
+    <h2 class="h2w" style="text-align:center;margin-bottom:32px;">Плани на наступний сезон</h2>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <img class="plan-img" src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=75&auto=format&fit=crop" alt="AI learning">
+        <div class="plan-h">Вивчайте AI інструменти</div>
+        <p class="plan-p">Освоюйте нові технології та підвищуйте рівень своїх AI компетенцій щодня</p>
+      </div>
+      <div class="plan-card">
+        <img class="plan-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=75&auto=format&fit=crop" alt="Productivity">
+        <div class="plan-h">Підвищуйте ефективність</div>
+        <p class="plan-p">Застосовуйте отримані знання у своїй повсякденній роботі в Key.study та Study.ua</p>
+      </div>
+      <div class="plan-card">
+        <img class="plan-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=75&auto=format&fit=crop" alt="Building products">
+        <div class="plan-h">Створюйте нові продукти</div>
+        <p class="plan-p">Долучайтесь до розробки нових освітніх продуктів Key.study та Study.ua</p>
+      </div>
+    </div>
+    <p class="plans-cta">Прямо зараз ми ведемо роботу з впровадження AI до нових продуктів. Нам треба поєднати наш досвід у <strong>міжнародній освіті</strong> з новими <strong>AI компетенціями</strong>. На цьому шляху нам дуже потрібна участь кожного з вас!</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     S12: SURVEY CTA — V1 style + real Key.study logo
+================================================================ -->
+<section id="s12">
+  <div class="s12-inner">
+    <div class="s12-logo">
+      <img src="https://key.study/img/logo.svg" alt="key.study" style="height:38px;filter:brightness(0) invert(1);">
+    </div>
+    <div class="lbl">12 / Зворотній зв'язок</div>
+    <h2 class="s12-title">Опитувальник<br>Key.study</h2>
+    <p>Поділіться вашими думками та пропозиціями щодо вебінару. Ваша думка дуже важлива для нас та допоможе нам ставати кращими!</p>
+    <a href="https://forms.gle/oexiSWtSok37wWfg6" target="_blank" rel="noopener" class="btn-survey">Пройти опитування</a>
+    <p class="summer-note">"Давайте використаємо літо корисно та здивуємо весь світ нашими новими продуктами!"</p>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="f-logo"><img src="https://key.study/img/logo.svg" alt="key.study"></div>
+  <div class="f-links">
+    <a href="https://study.ua" target="_blank">study.ua</a>
+    <a href="https://key.study" target="_blank">key.study</a>
+    <a href="#">Learning Department</a>
+  </div>
+  <div class="f-copy">&#169; 2026 Key.study. Всі права захищені.</div>
+</footer>
+
+<script>
+  const secs = Array.from(document.querySelectorAll('section'));
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  function gotoSec(i) { secs[i] && secs[i].scrollIntoView({ behavior: 'smooth' }); }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = secs.indexOf(e.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  secs.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
